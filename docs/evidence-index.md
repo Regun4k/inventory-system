@@ -15,7 +15,7 @@ GitHub repository: https://github.com/Regun4k/inventory-system
 | L05 | [backlog.md](backlog.md), [risks.md](risks.md) | 8 milestone, 5 эрсдэл, G1–G8 зураглал |
 | L06 | [ai.log.md](ai.log.md), [debug-log.md](debug-log.md) | AI болон алдаа оношилсон тэмдэглэл |
 | L07 | [traceability.md](traceability.md) | 24 AC-ийн шалгах жишээ |
-| L08 | [reviews/G1.md](reviews/G1.md), [reviews/peer-review.md](reviews/peer-review.md) | G1 review ба peer review тэмдэглэл |
+| L08 | [reviews/G1.md](reviews/G1.md), [reviews/peer-review.md](reviews/peer-review.md) | G1 review ба 2026-11-30-нд ирсэн peer review тэмдэглэл |
 
 ## 3. GitHub нотолгоо
 
@@ -34,7 +34,7 @@ GitHub repository: https://github.com/Regun4k/inventory-system
 | L01–L05 баримт | Repository-д байна; бодит ярилцлага/SQL шалгалтыг баталгаажуулах шаардлагатай |
 | L06 AI/debug тэмдэглэл | Засварын дараах `docs/traceability.md` замыг feature branch дээр тэмдэглэсэн |
 | L07 traceability | 24 AC бүр оролт ба хүлээгдэж буй үр дүнтэй |
-| L08 G1 review | Багшийн тодруулгыг тусгасан; peer review ба хамгаалалт хүлээгдэж байна |
+| L08 G1 review | Багшийн тодруулгыг тусгасан; tuvsh1-ээс COMMENTED peer review ирж, нэмэлт reversal шалгалтыг traceability/backlog-д оруулсан; хамгаалалт хүлээгдэж байна |
 
 ## 5. Дүгнэлт
 
