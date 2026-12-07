@@ -1,0 +1,9 @@
+body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; color: #172b3a; }
+label { display: block; margin-top: .75rem; }
+input, button { font: inherit; padding: .55rem; margin-top: .25rem; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #1479b8; outline-offset: 2px; }
+table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+th, td { border: 1px solid #ccd5dc; padding: .6rem; text-align: left; }
+.error { color: #a32020; }
+.success { color: #176b37; }
