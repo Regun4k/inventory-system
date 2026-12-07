@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory System — Lab 13</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Агуулахын бараа</h1>
+    <p id="product-count" aria-live="polite">5 бараа</p>
+    <label for="search">Бараа хайх (SKU эсвэл нэр)</label>
+    <input id="search" type="search" autocomplete="off">
+    <section aria-labelledby="add-heading">
+      <h2 id="add-heading">Бараа нэмэх</h2>
+      <form id="product-form">
+        <label for="sku">SKU</label>
+        <input id="sku" name="sku" required>
+        <label for="name">Барааны нэр</label>
+        <input id="name" name="name" required>
+        <label for="unit">Нэгж</label>
+        <input id="unit" name="unit" required>
+        <button type="submit">Нэмэх</button>
+      </form>
+      <p id="message" role="status" aria-live="polite"></p>
+    </section>
+    <section aria-labelledby="list-heading">
+      <h2 id="list-heading">Жагсаалт</h2>
+      <table>
+        <caption>Бүртгэлтэй бараа ба эхний үлдэгдэл</caption>
+        <thead><tr><th scope="col">SKU</th><th scope="col">Нэр</th><th scope="col">Нэгж</th><th scope="col">Үлдэгдэл</th></tr></thead>
+        <tbody id="products-body"></tbody>
+      </table>
+      <p id="empty-state" hidden>Хайлтад тохирох бараа олдсонгүй.</p>
+    </section>
+  </main>
+</body>
+</html>
