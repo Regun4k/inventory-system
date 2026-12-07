@@ -1,53 +1,15 @@
-
 # Warehouse Management System
 
 ## Төслийн тухай
-
-Энэ нь агуулахын бараа материалын бүртгэл, орлого, зарлага болон үлдэгдлийг хянах зориулалттай сургалтын төсөл юм.
-
-## Миний зорилго
-
-1. JavaScript болон Python ашиглан өгөгдөл боловсруулах чадвараа сайжруулах.
-2. SQL болон MySQL ашиглан өгөгдлийн сантай ажиллаж сурах.
-3. User Story болон Acceptance Criteria бичиж сурах.
-4. GitHub Issue, Branch, Commit, Pull Request ашиглаж сурах.
-5. Агуулахын системийг үе шаттай хөгжүүлэх.
+Агуулахын бараа материалын бүртгэл, орлого, зарлага, үлдэгдлийг хянах сургалтын төсөл.
 
 ## Хэрэглэгчид
-
 - Агуулахын ажилтан — барааны орлого, зарлага бүртгэнэ.
-- Менежер — барааны үлдэгдэл болон тайланг хянана.
-- Админ — бараа болон хэрэглэгчийн мэдээллийг удирдана.
-
-## Үндсэн боломжууд
-
-- Бараа бүртгэх
-- Барааны орлого бүртгэх
-- Барааны зарлага бүртгэх
-- Үлдэгдэл шалгах
-- Бага үлдэгдэл илрүүлэх
-- Барааны хөдөлгөөний түүх харах
-- Баримт шалгах
-- Бараа хайх
+- Менежер — үлдэгдэл болон тайлан хянана.
+- Админ — бараа, хэрэглэгчийн мэдээлэл удирдана.
 
 ## Ашиглах технологи
-
-| Технологи | Зориулалт |
-|---|---|
-| JavaScript | Frontend болон өгөгдөл боловсруулах |
-| Node.js | JavaScript ажиллуулах орчин |
-| Python | Backend програмчлал |
-| FastAPI | API үүсгэх |
-| SQLAlchemy | Өгөгдлийн сантай холбогдох |
-| MySQL | Өгөгдөл хадгалах |
-| Git | Хувилбарын удирдлага |
-| GitHub | Төслийн хамтын ажиллагаа |
-
-## Төслийн бүтэц
-
-- README.md — төслийн танилцуулга
-- .gitignore — шаардлагагүй файлуудыг Git-ээс хасах
-- docs/ — лабораторийн баримт бичгүүд
+JavaScript, Node.js, Python, FastAPI, SQLAlchemy, MySQL, Git, GitHub.
 
 ## Лабораторийн ажлууд
 
@@ -60,21 +22,35 @@
 | L05 | Хамрах хүрээ ба эрсдэл |
 | L06 | AI ашиглалт ба алдаа оношлох |
 | L07 | Шаардлагын уялдаа |
+| L08 | Repository review-ийн өмнөх үеийн ажил |
+| L09 | Өгөгдлийн сангийн ERD, түлхүүр ба холбоос |
+| L10 | Баримт, мөр, stock movement болон төлөвийн дүрэм |
+| L11 | API гэрээ ба архитектурын хил |
+| L12 | JavaScript pure functions ба unit test |
+| L13 | DOM, form validation, хайлт, accessibility |
 
-## Хөгжүүлэлтийн орчин
+## L09–L13 файлууд
+- `docs/erd.md` — өгөгдлийн загвар, ERD
+- `docs/state-rules.md` — баримтын төлөв ба бизнес дүрэм
+- `docs/api-contract.md` — API endpoint, schema, status/error
+- `docs/architecture.md` — frontend/router/service/repository/database flow
+- `docs/js-cases.md` — JS кейс, test scenarios
+- `docs/usability.md` — UI accessibility ба manual checklist
+- `frontend/src/inventory.js` — хайлт, эрэмбэ, balance, validation
+- `frontend/src/app.js` — demo UI logic
+- `frontend/index.html`, `frontend/styles.css` — интерфейс
+- `frontend/test/inventory.test.js` — unit tests
 
-Хөгжүүлэлтийн орчны мэдээллийг `docs/environment.md` файлаас харна.
+## Ажиллуулах
+Node.js суулгасан орчинд repository root-оос:
 
-## Баримт бичиг
+```bash
+npm test
+```
 
-Бүх лабораторийн баримт `docs/` хавтаст байрлана.
+Frontend demo-г `frontend/index.html` файлыг browser-оор нээж шалгана.
+
+**Анхаарах:** L13 demo одоогоор in-memory sample data ашиглана. FastAPI/MySQL backend болон бодит API endpoint-тэй холбогдоогүй. API болон DB-ийн баримт бичиг нь гэрээ/загвар бөгөөд runtime хэрэгжилт гэж үзэхгүй.
 
 ## Аюулгүй байдал
-
 Нууц үг, API token, `.env` файл болон database dump-ийг GitHub-д оруулахгүй.
-
-## Төслийн одоогийн үе шат
-
-L01–L07: Шаардлага, төлөвлөлт болон GitHub баримт бичгийн шат.
-
-Дараагийн шатанд өгөгдлийн сан болон Backend хөгжүүлнэ.
