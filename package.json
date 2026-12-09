@@ -1,0 +1,6 @@
+{
+  "name": "inventory-system-lab13",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" }
+}

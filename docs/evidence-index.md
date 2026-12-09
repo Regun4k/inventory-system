@@ -1,41 +1,46 @@
-# G1 — Evidence Index
+# G1 болон L09–L13 — Evidence Index
 
 ## 1. Repository
 
 GitHub repository: https://github.com/Regun4k/inventory-system
 
-## 2. Лабораторийн нотолгоо
+## 2. Лабораторийн баримт
 
 | Lab | Файл | Тайлбар |
 |---|---|---|
-| L01 | [baseline.md](baseline.md) | Суурь үнэлгээ, JS, Python, SQL |
-| L02 | [environment.md](environment.md) | Хөгжүүлэлтийн орчин |
-| L03 | [problem.md](problem.md), [process.md](process.md) | Асуудал ба процесс |
-| L04 | [requirements.md](requirements.md) | 8 User Story, 24 AC |
-| L05 | [backlog.md](backlog.md), [risks.md](risks.md) | 8 milestone, 5 эрсдэл, G1–G8 зураглал |
-| L06 | [ai.log.md](ai.log.md), [debug-log.md](debug-log.md) | AI болон алдаа оношилсон тэмдэглэл |
-| L07 | [traceability.md](traceability.md) | 24 AC-ийн шалгах жишээ |
-| L08 | [reviews/G1.md](reviews/G1.md), [reviews/peer-review.md](reviews/peer-review.md) | G1 review ба 2026-11-30-нд ирсэн peer review тэмдэглэл |
+| L01 | baseline.md | Суурь үнэлгээ |
+| L02 | environment.md | Хөгжүүлэлтийн орчин |
+| L03 | problem.md, process.md | Асуудал ба процесс |
+| L04 | requirements.md | 8 User Story, 24 AC |
+| L05 | backlog.md, risks.md | 8 milestone, эрсдэлийн төлөвлөгөө |
+| L06 | ai.log.md, debug-log.md | AI болон алдаа оношилсон тэмдэглэл |
+| L07 | traceability.md | 24 AC-ийн шалгах жишээ, PR-01 reversal кейс |
+| L08 | reviews/G1.md, reviews/peer-review.md | G1 баримт ба 2026-11-30-ны бодит COMMENTED peer review |
+| L09 | erd.md | ERD, PK/FK/UNIQUE/CHECK |
+| L10 | state-rules.md | DRAFT/POSTED/REVERSED/CANCELLED дүрэм |
+| L11 | api-contract.md, architecture.md | API гэрээ ба давхаргын зааг |
+| L12 | js-cases.md, frontend/test/inventory.test.js | Pure functions ба Node tests |
+| L13 | usability.md, frontend/index.html | Form, хайлт, accessibility checklist |
 
 ## 3. GitHub нотолгоо
 
 | Нотолгоо | Холбоос |
 |---|---|
 | Repository | https://github.com/Regun4k/inventory-system |
-| Lab 8 Issue | https://github.com/Regun4k/inventory-system/issues/5 |
-| Branch | https://github.com/Regun4k/inventory-system/tree/feature/lab08-g1-review |
-| Lab 8 PR #6 | https://github.com/Regun4k/inventory-system/pull/6 |
-| Branch commit history | https://github.com/Regun4k/inventory-system/commits/feature/lab08-g1-review |
+| L08 Issue | https://github.com/Regun4k/inventory-system/issues/5 |
+| L08 PR #6 | https://github.com/Regun4k/inventory-system/pull/6 |
+| L08 branch | https://github.com/Regun4k/inventory-system/tree/feature/lab08-g1-review |
+| L09–L13 PR #8 | https://github.com/Regun4k/inventory-system/pull/8 |
+| L09–L13 branch | https://github.com/Regun4k/inventory-system/tree/feature/lab13-data-api-js-ui |
+| GitHub Actions | https://github.com/Regun4k/inventory-system/actions |
 
-## 4. Шалгалтын төлөв
+## 4. Бодит review ба шалгалтын төлөв
 
-| Шалгах зүйл | Төлөв |
-|---|---|
-| L01–L05 баримт | Repository-д байна; бодит ярилцлага/SQL шалгалтыг баталгаажуулах шаардлагатай |
-| L06 AI/debug тэмдэглэл | Засварын дараах `docs/traceability.md` замыг feature branch дээр тэмдэглэсэн |
-| L07 traceability | 24 AC бүр оролт ба хүлээгдэж буй үр дүнтэй |
-| L08 G1 review | Багшийн тодруулгыг тусгасан; tuvsh1-ээс COMMENTED peer review ирж, нэмэлт reversal шалгалтыг traceability/backlog-д оруулсан; хамгаалалт хүлээгдэж байна |
+- tuvsh1 хэрэглэгч PR #6 дээр 2026-11-30-нд COMMENTED review илгээсэн. Энэ нь бодит peer feedback боловч APPROVED биш.
+- Reviewer-ийн reversal-ийг давтан хийх оролдлогын санал docs/traceability.md-ийн PR-01 кейс болон backlog-д туссан.
+- Багшийн оноо, хувь хүний хамгаалалт, G1 эцсийн шийдвэр одоогоор NOT REVIEWED.
+- Локал Node.js 22 шалгалт: 11 PASS, 0 FAIL.
+- GitHub Actions Node.js tests: run #3, commit `43bb40b20f3bbec6bc459a23cb804d99861b9259`, `completed / success` (2026-12-09); [run #3](https://github.com/Regun4k/inventory-system/actions/runs/48254386696).
+- Browser keyboard болон screen reader-ийн бодит шалгалт docs/usability.md-д PENDING хэвээр.
 
-## 5. Дүгнэлт
-
-L01–L08-ийн баримтуудыг энэ repository-д нэгтгэв. Файл байгаа нь тухайн шалгалт бодитоор хийгдсэн гэсэн үг биш; бодит peer review, хамгаалалтын үр дүн болон багшийн шийдвэрийг тусад нь баталгаажуулна.
+Файл байгаа нь багшийн үнэлгээ эсвэл browser шалгалт бодитоор хийгдсэн гэсэн үг биш. Эцсийн шийдвэрийг reviewer/багшийн бодит review болон хамгаалалтын дараа шинэчилнэ.
