@@ -24,4 +24,4 @@ Frontend-ийн pure function-ууд frontend/src/inventory.js дотор бай
 
 Repository root-оос npm test командыг ажиллуулна.
 
-CI нь Pull Request бүр дээр энэ командыг Node.js 22 ашиглан ажиллуулна. Энэ өөрчлөлтийг локал Node.js 22 орчинд шалгахад 11 тест PASS, 0 FAIL болсон. GitHub Actions-ийн check нь push хийсний дараа тусдаа үүснэ; workflow ажиллахаас өмнө CI PASS гэж үзэхгүй.
+CI нь Pull Request бүр дээр энэ командыг Node.js 22 ашиглан ажиллуулна. Энэ өөрчлөлтийг локал Node.js 22 орчинд шалгахад 11 тест PASS, 0 FAIL болсон. GitHub Actions Node.js tests run #3 нь commit `43bb40b20f3bbec6bc459a23cb804d99861b9259` дээр `completed / success` болсон: https://github.com/Regun4k/inventory-system/actions/runs/48254386696.
