@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory System — Lab 13</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Агуулахын бараа</h1>
+    <p id="product-count" aria-live="polite">5 бараа</p>
+
+    <section aria-labelledby="search-heading">
+      <h2 id="search-heading">Бараа хайх</h2>
+      <label for="search">SKU эсвэл барааны нэр</label>
+      <input id="search" type="search" autocomplete="off">
+    </section>
+
+    <section aria-labelledby="add-heading">
+      <h2 id="add-heading">Бараа нэмэх</h2>
+      <form id="product-form" novalidate>
+        <label for="sku">SKU</label>
+        <input id="sku" name="sku" autocomplete="off" required aria-describedby="message">
+
+        <label for="name">Барааны нэр</label>
+        <input id="name" name="name" required aria-describedby="message">
+
+        <label for="unit">Нэгж</label>
+        <input id="unit" name="unit" required aria-describedby="message">
+
+        <button type="submit">Нэмэх</button>
+      </form>
+      <p id="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section aria-labelledby="list-heading">
+      <h2 id="list-heading">Барааны жагсаалт</h2>
+      <table>
+        <caption>Бүртгэлтэй бараа ба эхний үлдэгдэл</caption>
+        <thead>
+          <tr>
+            <th scope="col">SKU</th>
+            <th scope="col">Нэр</th>
+            <th scope="col">Нэгж</th>
+            <th scope="col">Үлдэгдэл</th>
+          </tr>
+        </thead>
+        <tbody id="products-body"></tbody>
+      </table>
+      <p id="empty-state" role="status" aria-live="polite" hidden>
+        Хайлтад тохирох бараа олдсонгүй.
+      </p>
+    </section>
+  </main>
+</body>
+</html>
