@@ -1,51 +1,46 @@
-
-# G1 — Evidence Index
+# G1 болон L09–L13 — Evidence Index
 
 ## 1. Repository
 
-GitHub repository:
+GitHub repository: https://github.com/Regun4k/inventory-system
 
-https://github.com/tuvshe1/warehouse-management-system
-
-## 2. Лабораторийн нотолгоо
+## 2. Лабораторийн баримт
 
 | Lab | Файл | Тайлбар |
 |---|---|---|
-| L01 | baseline.md | Суурь үнэлгээ, JS, Python, SQL |
+| L01 | baseline.md | Суурь үнэлгээ |
 | L02 | environment.md | Хөгжүүлэлтийн орчин |
-| L03 | problem.md | Асуудал ба оролцогчид |
-| L03 | process.md | Процессын зураглал |
+| L03 | problem.md, process.md | Асуудал ба процесс |
 | L04 | requirements.md | 8 User Story, 24 AC |
-| L05 | backlog.md | 8 Milestone |
-| L05 | risks.md | 5 эрсдэлийн төлөвлөгөө |
-| L06 | ai-log.md | AI ашигласан тэмдэглэл |
-| L06 | debug-log.md | Алдаа оношилсон тэмдэглэл |
-| L07 | traceability.md | Шаардлагын уялдаа |
+| L05 | backlog.md, risks.md | 8 milestone, эрсдэлийн төлөвлөгөө |
+| L06 | ai.log.md, debug-log.md | AI болон алдаа оношилсон тэмдэглэл |
+| L07 | traceability.md | 24 AC-ийн шалгах жишээ, PR-01 reversal кейс |
+| L08 | reviews/G1.md, reviews/peer-review.md | G1 баримт ба 2026-11-30-ны бодит COMMENTED peer review |
+| L09 | erd.md | ERD, PK/FK/UNIQUE/CHECK |
+| L10 | state-rules.md | DRAFT/POSTED/REVERSED/CANCELLED дүрэм |
+| L11 | api-contract.md, architecture.md | API гэрээ ба давхаргын зааг |
+| L12 | js-cases.md, frontend/test/inventory.test.js | Pure functions ба Node tests |
+| L13 | usability.md, frontend/index.html | Form, хайлт, accessibility checklist |
 
 ## 3. GitHub нотолгоо
 
 | Нотолгоо | Холбоос |
 |---|---|
-| Repository | https://github.com/tuvshe1/warehouse-management-system |
-| Issues | https://github.com/tuvshe1/warehouse-management-system/issues |
-| Branches | https://github.com/tuvshe1/warehouse-management-system/branches |
-| Pull Requests | https://github.com/tuvshe1/warehouse-management-system/pulls |
-| Commit history | https://github.com/tuvshe1/warehouse-management-system/commits/main |
+| Repository | https://github.com/Regun4k/inventory-system |
+| L08 Issue | https://github.com/Regun4k/inventory-system/issues/5 |
+| L08 PR #6 | https://github.com/Regun4k/inventory-system/pull/6 |
+| L08 branch | https://github.com/Regun4k/inventory-system/tree/feature/lab08-g1-review |
+| L09–L13 PR #8 | https://github.com/Regun4k/inventory-system/pull/8 |
+| L09–L13 branch | https://github.com/Regun4k/inventory-system/tree/feature/lab13-data-api-js-ui |
+| GitHub Actions | https://github.com/Regun4k/inventory-system/actions |
 
-## 4. Шалгалтын төлөв
+## 4. Бодит review ба шалгалтын төлөв
 
-| Шалгах зүйл | Төлөв |
-|---|---|
-| L01 баримт | Файл бэлэн, SQL бодит шалгалт дутуу |
-| L02 баримт | Бэлэн |
-| L03 баримт | Бэлэн, бодит ярилцлагын тэмдэглэл нэмэх |
-| L04 баримт | Бэлэн |
-| L05 баримт | Бэлэн |
-| L06 баримт | Бэлэн, бодит шалгалтын нотолгоог баталгаажуулах |
-| L07 баримт | Бэлэн, Peer Review хүлээгдэж байна |
+- tuvsh1 хэрэглэгч PR #6 дээр 2026-11-30-нд COMMENTED review илгээсэн. Энэ нь бодит peer feedback боловч APPROVED биш.
+- Reviewer-ийн reversal-ийг давтан хийх оролдлогын санал docs/traceability.md-ийн PR-01 кейс болон backlog-д туссан.
+- Багшийн оноо, хувь хүний хамгаалалт, G1 эцсийн шийдвэр одоогоор NOT REVIEWED.
+- Локал Node.js 22 шалгалт: 11 PASS, 0 FAIL.
+- GitHub Actions CI check нь PR branch дээр push хийсний дараа үүснэ; Actions run амжилттай дуусахаас өмнө CI PASS гэж тэмдэглэхгүй.
+- Browser keyboard болон screen reader-ийн бодит шалгалт docs/usability.md-д PENDING хэвээр.
 
-## 5. Дүгнэлт
-
-L01–L07 лабораторийн баримт бичгүүдийг нэг repository-д нэгтгэсэн.
-
-Дараагийн шатанд өгөгдлийн сангийн загвар болон системийн ажиллагааг хөгжүүлнэ.
+Файл байгаа нь багшийн үнэлгээ эсвэл browser шалгалт бодитоор хийгдсэн гэсэн үг биш. Эцсийн шийдвэрийг reviewer/багшийн бодит review болон хамгаалалтын дараа шинэчилнэ.

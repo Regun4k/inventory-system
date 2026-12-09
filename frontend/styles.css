@@ -1,9 +1,89 @@
-body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; color: #172b3a; }
-label { display: block; margin-top: .75rem; }
-input, button { font: inherit; padding: .55rem; margin-top: .25rem; }
-button { cursor: pointer; }
-:focus-visible { outline: 3px solid #1479b8; outline-offset: 2px; }
-table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
-th, td { border: 1px solid #ccd5dc; padding: .6rem; text-align: left; }
-.error { color: #a32020; }
-.success { color: #176b37; }
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #172b3a;
+  background: #f7f9fb;
+}
+
+body {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1rem 3rem;
+}
+
+main {
+  display: grid;
+  gap: 1.25rem;
+}
+
+section {
+  padding: 1rem;
+  border: 1px solid #ccd5dc;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+label {
+  display: block;
+  margin-top: 0.75rem;
+  font-weight: 600;
+}
+
+input,
+button {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 2.75rem;
+  padding: 0.55rem;
+  margin-top: 0.25rem;
+  font: inherit;
+}
+
+input {
+  width: min(100%, 28rem);
+}
+
+button {
+  cursor: pointer;
+  margin-top: 1rem;
+}
+
+:focus-visible {
+  outline: 3px solid #1479b8;
+  outline-offset: 2px;
+}
+
+[aria-invalid="true"] {
+  border: 2px solid #a32020;
+}
+
+table {
+  width: 100%;
+  margin-top: 1rem;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.6rem;
+  border: 1px solid #ccd5dc;
+  text-align: left;
+}
+
+.error {
+  color: #a32020;
+}
+
+.success {
+  color: #176b37;
+}
+
+@media (max-width: 600px) {
+  body {
+    margin-top: 1rem;
+  }
+
+  table {
+    font-size: 0.9rem;
+  }
+}

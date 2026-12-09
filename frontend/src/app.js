@@ -14,10 +14,20 @@ const form = document.querySelector("#product-form");
 const searchInput = document.querySelector("#search");
 const message = document.querySelector("#message");
 const count = document.querySelector("#product-count");
+const emptyState = document.querySelector("#empty-state");
+const fieldNames = ["sku", "name", "unit"];
+
+function showMessage(text, type) {
+  message.textContent = text;
+  message.className = type;
+  message.setAttribute("role", type === "error" ? "alert" : "status");
+  message.setAttribute("aria-live", type === "error" ? "assertive" : "polite");
+}
 
 function render() {
   const visible = sortProducts(searchProducts(products, searchInput.value));
   tableBody.replaceChildren();
+
   visible.forEach((product) => {
     const row = document.createElement("tr");
     [product.sku, product.name, product.unit, String(product.quantity)].forEach((value) => {
@@ -27,25 +37,62 @@ function render() {
     });
     tableBody.append(row);
   });
-  count.textContent = `${visible.length} бараа`;
-  document.querySelector("#empty-state").hidden = visible.length !== 0;
+
+  count.textContent = String(visible.length) + " бараа";
+  emptyState.hidden = visible.length !== 0;
 }
 
 searchInput.addEventListener("input", render);
+
+for (const fieldName of fieldNames) {
+  form.elements.namedItem(fieldName).addEventListener("input", (event) => {
+    event.currentTarget.removeAttribute("aria-invalid");
+    if (message.classList.contains("error")) {
+      showMessage("", "status");
+    }
+  });
+}
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   const data = new FormData(form);
-  const input = { sku: data.get("sku"), name: data.get("name"), unit: data.get("unit") };
+  const input = {
+    sku: data.get("sku"),
+    name: data.get("name"),
+    unit: data.get("unit")
+  };
+
+  for (const fieldName of fieldNames) {
+    form.elements.namedItem(fieldName).removeAttribute("aria-invalid");
+  }
+
   const error = validateProduct(input, products);
   if (error) {
-    message.textContent = error;
-    message.className = "error";
+    const missingField = fieldNames.find((fieldName) =>
+      !String(input[fieldName] ?? "").trim()
+    );
+    const invalidField = form.elements.namedItem(missingField ?? "sku");
+    invalidField.setAttribute("aria-invalid", "true");
+    showMessage(error, "error");
+    invalidField.focus();
     return;
   }
-  products = [...products, { id: Math.max(0, ...products.map((p) => p.id)) + 1, ...Object.fromEntries(Object.entries(input).map(([key, value]) => [key, String(value).trim()])), quantity: 0 }];
+
+  const normalized = Object.fromEntries(
+    Object.entries(input).map(([key, value]) => [key, String(value).trim()])
+  );
+  products = [
+    ...products,
+    {
+      id: Math.max(0, ...products.map((product) => product.id)) + 1,
+      ...normalized,
+      quantity: 0
+    }
+  ];
+
   form.reset();
-  message.textContent = "Бараа амжилттай нэмэгдлээ.";
-  message.className = "success";
+  showMessage("Бараа амжилттай нэмэгдлээ.", "success");
   render();
 });
+
 render();
