@@ -9,7 +9,11 @@
 ## Нягтлах 3 зөрчил / шалгалт
 
 - SKU ба database id-г ижил гэж үзэхгүй: SKU business identifier, id primary key.
-- Quantity input нь string ирдэг: API numeric validation, frontend Number conversion.
+- Quantity input нь string ирдэг: API numeric validation, frontend Number conversion; integer rule-ийг validation давхаргад мөрдөнө.
 - UI-ийн error state ба empty list ялгаатай: 404/error-ийг empty array болгон хувиргахгүй.
 
-Peer review-ийг бодит peer feedback авсны дараа reviewer, date, comments, resolution-оор бөглөнө. Одоогоор peer review хийсэн гэж тэмдэглээгүй.
+## Peer review-ийн төлөв
+
+L08-ийн PR #6 дээр tuvshe1 хэрэглэгч 2026-11-30-нд COMMENTED peer review бодитоор илгээсэн. Reviewer DRAFT/POSTED дүрэм болон хоёр агуулахын 0/олдсонгүй ялгааг шалгаж, reversal-ийг давтан хийх edge-case-ийг тусад нь тестлэхийг зөвлөсөн. Энэ санал PR #6-ийн docs/traceability.md PR-01 кейс болон backlog-д туссан. COMMENTED нь APPROVED гэсэн үг биш.
+
+Энэ L15 walkthrough болон L09–L13 implementation-д зориулсан тусдаа peer review хараахан ирээгүй. Reviewer өөрөө бодитоор шалгаж санал/шийдвэрээ илгээсний дараа л энэ хэсгийг шинэчилнэ; reviewer-ийн нэр, шийдвэрийг зохиомлоор бөглөхгүй.
