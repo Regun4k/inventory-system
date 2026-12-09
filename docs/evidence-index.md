@@ -40,7 +40,7 @@ GitHub repository: https://github.com/Regun4k/inventory-system
 - Reviewer-ийн reversal-ийг давтан хийх оролдлогын санал docs/traceability.md-ийн PR-01 кейс болон backlog-д туссан.
 - Багшийн оноо, хувь хүний хамгаалалт, G1 эцсийн шийдвэр одоогоор NOT REVIEWED.
 - Локал Node.js 22 шалгалт: 11 PASS, 0 FAIL.
-- GitHub Actions CI check нь PR branch дээр push хийсний дараа үүснэ; Actions run амжилттай дуусахаас өмнө CI PASS гэж тэмдэглэхгүй.
+- GitHub Actions Node.js tests: run #3, commit `43bb40b20f3bbec6bc459a23cb804d99861b9259`, `completed / success` (2026-12-09); [run #3](https://github.com/Regun4k/inventory-system/actions/runs/48254386696).
 - Browser keyboard болон screen reader-ийн бодит шалгалт docs/usability.md-д PENDING хэвээр.
 
 Файл байгаа нь багшийн үнэлгээ эсвэл browser шалгалт бодитоор хийгдсэн гэсэн үг биш. Эцсийн шийдвэрийг reviewer/багшийн бодит review болон хамгаалалтын дараа шинэчилнэ.
