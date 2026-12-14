@@ -2,7 +2,7 @@
 
 Frontend нь барааны хүснэгт, бараа нэмэх form, хайлт, амжилт/алдааны мэдэгдэл болон empty state-тэй. Хэрэглэгчийн оруулсан утгыг хүснэгтэд `textContent` ашиглан дүрсэлнэ.
 
-## Хэрэгжүүлсэн accessibility хамгаалалт
+## Хэрэгжүүлсэн accessibility хамгаалалт (кодын шалгалт)
 
 - Form control бүр харагдах label-тэй.
 - Native keyboard tab order ашиглана; custom tabindex дараалал үүсгээгүй.
@@ -12,26 +12,32 @@ Frontend нь барааны хүснэгт, бараа нэмэх form, хай�
 - Хоосон хайлтын үр дүн болон серверээс ирсэн хоосон жагсаалтыг тусдаа мессежээр харуулна.
 - DOM-д хэрэглэгчийн text-ийг HTML болгон parse хийхгүй.
 
-## Browser / keyboard шалгалтын бодит үр дүн
+Эдгээр нь кодоос шалгасан хэрэгжүүлэлтийн шинжүүд; browser дээр бодитоор ажиллуулж баталгаажуулсан гэсэн үг биш.
 
-Chromium headless дээр Playwright ашиглан UI-г ачаалж дараах шалгалтуудыг хийв. Fetch өгөгдлийг JSON fixture-ээр stub хийсэн; HTTP алдааны ангиллыг Node unit test-ээр тусад нь шалгасан.
+## Browser / keyboard шалгалтын бүртгэл
 
-| Шалгалт | Үр дүн |
-|---|---|
-| Tab дараалал: search → SKU → name → unit → submit | PASS |
-| Keyboard focus indicator | PASS |
-| Хоосон form submit, эхний invalid талбарт focus | PASS |
-| Давхардсан SKU-г том/жижиг үсэг үл харгалзан хориглох | PASS |
-| Keyboard-оор зөв бараа нэмэх | PASS |
-| Хайлтын empty state болон хайлтыг арилгаж сэргээх | PASS |
-| HTML шиг user input-ийг text хэлбэрээр дүрслэх, DOM element үүсгэхгүй байх | PASS |
-| Browser JavaScript runtime error | 0 |
+<badge>ТӨЛӨВ: PENDING</badge>
 
-Screenshot evidence: [docs/screenshots/ui-keyboard-evidence.webp](./screenshots/ui-keyboard-evidence.webp) — initial UI, validation error, successful keyboard submit гэсэн 3 төлөв.
+Энэ repository-д Chromium/Playwright browser run-ийн log болон screenshot evidence одоогоор байхгүй. Тиймээс доорх шалгалтуудыг PASS гэж тэмдэглээгүй.
 
-## Нэмэлт шалгах зүйл
+- [ ] Frontend-ийг local HTTP server-ээр нээх.
+- [ ] Tab/Shift+Tab-аар search → SKU → name → unit → submit дарааллаар шилжих.
+- [ ] Focus indicator харагдаж буйг шалгах.
+- [ ] Хоосон form submit хийхэд алдаа гарч, эхний дутуу талбарт focus очих.
+- [ ] Давхардсан SKU-г том/жижиг үсэг үл харгалзан хориглох.
+- [ ] Keyboard-оор зөв бараа нэмэхэд success мэдэгдэл болон хүснэгт шинэчлэгдэх.
+- [ ] Олдохгүй хайлтад empty state гарч, хайлтыг арилгахад хүснэгт сэргэх.
+- [ ] HTML шиг user input-ийг text хэлбэрээр дүрсэлж, DOM element үүсгэхгүй байх.
+- [ ] Browser console-д JavaScript runtime error гарахгүй байх.
+- [ ] Initial UI, validation error, successful submit гэсэн гурван төлөвийн screenshot хадгалах.
+
+## Нэмэлт шалгалт
 
 - [ ] Бодит screen reader (NVDA эсвэл VoiceOver)-ээр label, alert, status мессежийг шалгах.
-- [ ] Хэрэглэгчийн өөрийн компьютер дээр өөр browser/дэлгэцийн хэмжээтэй шалгах.
+- [ ] Өөр browser болон жижиг дэлгэцийн хэмжээтэй шалгах.
 
-Screen reader болон өөр төхөөрөмжийн шалгалтыг гүйцэтгээгүй тул эдгээрийг PENDING хэвээр үлдээнэ.
+## Шалгалтыг гүйцэтгэх заавар
+
+Repository root-оос `python -m http.server 8000` ажиллуулаад `http://localhost:8000/frontend/` нээнэ. Дээрх checklist-ийг бодитоор хийж, screenshot болон console-ийн үр дүнг `docs/screenshots/` хавтаст нэмсний дараа л холбогдох мөрүүдийг PASS болгоно.
+
+Screen reader болон browser шалгалтыг хийгээгүй тул одоогоор PENDING хэвээр үлдээнэ.
