@@ -21,7 +21,8 @@ https://github.com/Regun4k/inventory-system
 
 - L08 PR #6: https://github.com/Regun4k/inventory-system/pull/6
 - L09–L13 PR #8: https://github.com/Regun4k/inventory-system/pull/8
-- L14–L16 PR: дараагийн pull request үүсгэсний дараа холбоос нэмнэ.
+- L14–L16 PR #9: https://github.com/Regun4k/inventory-system/pull/9
+- L14–L16 branch: https://github.com/Regun4k/inventory-system/tree/feature/lab16-async-ui-g2
 - Actions: https://github.com/Regun4k/inventory-system/actions
 
 ## Төлөвийн үнэн зөв байдал
