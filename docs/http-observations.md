@@ -17,7 +17,7 @@
 | Network offline | NetworkError төлөв |
 | Буруу JSON | InvalidJsonError төлөв |
 
-Unit test-үүд `frontend/test/http.test.js` файлд байна. Repository root-оос `npm test` ажиллуулна.
+Unit test-үүд `frontend/test/http.test.js` файлд байна. Repository root-оос `npm test` ажиллуулна. GitHub Actions PR #9 дээр нийт 16 тест (өмнөх 11 + HTTP-ийн 5) амжилттай ажилласан: https://github.com/Regun4k/inventory-system/actions/runs/49222758875.
 
 ## Чухал хязгаарлалт
 
