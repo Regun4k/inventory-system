@@ -15,13 +15,13 @@ GitHub repository: https://github.com/Regun4k/inventory-system
 | L05 | backlog.md, risks.md | 8 milestone, эрсдэлийн төлөвлөгөө |
 | L06 | ai.log.md, debug-log.md | AI болон алдаа оношилсон тэмдэглэл |
 | L07 | traceability.md | 24 AC-ийн шалгах жишээ, PR-01 reversal кейс |
-| L08 | reviews/G1.md, reviews/peer-review.md | G1 баримт ба 2026-11-30-ны бодит COMMENTED peer review |
+| L08 | reviews/G1.md, reviews/peer-review.md | G1 баримт ба PR #6 дээрх бодит COMMENTED peer feedback |
 | L09 | erd.md | ERD, PK/FK/UNIQUE/CHECK |
 | L10 | state-rules.md | DRAFT/POSTED/REVERSED/CANCELLED дүрэм |
 | L11 | api-contract.md, architecture.md | API гэрээ ба давхаргын зааг |
-| L12 | js-cases.md, frontend/test/inventory.test.js | Pure functions ба Node tests |
-| L13 | usability.md, frontend/index.html | Form, хайлт, accessibility checklist |
-| L14 | http-observations.md, frontend/src/http.js, frontend/test/http.test.js | Fetch, loading/error/empty төлөв |
+| L12 | js-cases.md, frontend/test/inventory.test.js | Pure functions ба 11 Node tests |
+| L13 | usability.md, frontend/index.html | Form, хайлт, accessibility кодын хамгаалалт; browser шалгалт PENDING |
+| L14 | http-observations.md, frontend/src/http.js, frontend/test/http.test.js | Fetch, loading/error/empty төлөв; 5 HTTP unit tests |
 | L15 | design-review.md | Data/API/UI walkthrough, зөрчлийн шалгалт |
 | L16 | reviews/G2.md | G2 хамгаалалтын асуулт ба review matrix |
 
@@ -41,13 +41,15 @@ GitHub repository: https://github.com/Regun4k/inventory-system
 
 ## 4. Бодит review ба шалгалтын төлөв
 
-- tuvsh1 хэрэглэгч PR #6 дээр 2026-11-30-нд COMMENTED review илгээсэн. Энэ нь бодит peer feedback боловч APPROVED биш.
-- Reviewer-ийн reversal-ийг давтан хийх оролдлогын санал docs/traceability.md-ийн PR-01 кейс болон backlog-д туссан.
+- tuvsh1 хэрэглэгч PR #6 дээр 2026-11-30-нд COMMENTED feedback үлдээсэн. Энэ нь бодит peer feedback боловч APPROVED биш. Санал болгосон давтан reversal кейс docs/traceability.md-ийн PR-01 жишээ болон backlog-д туссан.
+- PR #8 дээр review submission бүртгэл олдоогүй; PR #8 тусдаа нээлттэй байна.
 - Багшийн оноо, хувь хүний хамгаалалт, G1/G2 эцсийн шийдвэр одоогоор NOT REVIEWED.
-- L12 unit tests: 11 PASS, 0 FAIL (Node.js 22).
-- L14 HTTP unit tests: 5 PASS, 0 FAIL.
-- L14–L16 нийлбэр unit tests: 16 PASS, 0 FAIL; GitHub Actions run #9: https://github.com/Regun4k/inventory-system/actions/runs/49222758875.
-- Chromium keyboard/browser шалгалт: Tab дараалал, focus indicator, empty/duplicate validation focus, keyboard submit, search empty/restore, textContent XSS safety — PASS. Дэлгэрэнгүй: docs/usability.md болон docs/screenshots/ui-keyboard-evidence.webp.
-- Screen reader шалгалт: PENDING — бодит туслах технологиор шалгаагүй.
+- L12 unit tests: 11 PASS, 0 FAIL (GitHub Actions).
+- L14 HTTP unit tests: 5 PASS, 0 FAIL (GitHub Actions).
+- L14–L16 нийлбэр unit tests: 16 PASS, 0 FAIL; GitHub Actions run #11: https://github.com/Regun4k/inventory-system/actions/runs/49222815130.
+- L13 browser/keyboard шалгалт: PENDING — Chromium/Playwright run log баталгаажаагүй.
+- L13 screenshot evidence: PENDING — docs/screenshots/ui-keyboard-evidence.webp файл repository-д байхгүй.
+- L13 screen reader шалгалт: PENDING — бодит туслах технологиор шалгаагүй.
+- L14 browser fetch fixture-ийн 404/network/invalid JSON/retry сценарийн гар шалгалт: PENDING.
 
-Файл байгаа нь багшийн үнэлгээ эсвэл screen reader шалгалт бодитоор хийгдсэн гэсэн үг биш. Эцсийн шийдвэрийг reviewer/багшийн бодит review болон хамгаалалтын дараа шинэчилнэ.
+Файл байгаа нь багшийн үнэлгээ эсвэл browser/screen reader шалгалт бодитоор хийгдсэн гэсэн үг биш. Эцсийн шийдвэрийг reviewer/багшийн бодит review болон хамгаалалтын дараа шинэчилнэ.
