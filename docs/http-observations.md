@@ -1,13 +1,36 @@
-# L14 — HTTP туршилтын тэмдэглэл / хийх шалгалт
+# L14 — Асинхрон UI ба HTTP туршилт
 
-L14 нь дараагийн лаборатори боловч L11 API гэрээтэй уялдуулах test plan.
+## Хэрэгжүүлэлт
 
-| Туршилт | Хүлээгдэх ажиглалт |
+- `frontend/data/products.json` нь local HTTP server-ээр дамжин fetch хийгдэх fixture.
+- `frontend/src/http.js` нь HTTP response, network failure, JSON parse failure-ийг тусдаа error class болгон ялгана.
+- `frontend/src/app.js` нь loading, success, empty, error төлөвийг дүрсэлж, алдааны үед дахин ачаалах товч харуулна.
+- `response.ok`-г JSON parse хийхээс өмнө шалгана. Fetch нь HTTP 404 дээр Promise reject хийхгүй байж болох тул зөвхөн try/catch ашиглахгүй.
+
+## Туршилтын үр дүнгийн зорилт
+
+| Кейс | Хүлээгдэх үр дүн |
 |---|---|
-| Valid JSON + 200 | response.ok true, JSON render |
-| Empty array | empty state; error биш |
-| 404 response | fetch promise reject болох албагүй; response.ok false/status 404 |
-| Network offline | fetch network error throw/reject |
-| Invalid JSON body | response.json() parse error; HTTP status-аас тусдаа |
+| 200 + JSON array | Барааг хүснэгтэд харуулна |
+| 200 + [] | Амжилттай хоосон төлөв |
+| 404 | HTTP error төлөв; network error биш |
+| Network offline | NetworkError төлөв |
+| Буруу JSON | InvalidJsonError төлөв |
 
-**Статус:** Энэ repository-д backend endpoint одоогоор холбогдоогүй; дээрх нь турших төлөвлөгөө, runtime нотолгоо биш.
+Unit test-үүд `frontend/test/http.test.js` файлд байна. Repository root-оос `npm test` ажиллуулна.
+
+## Чухал хязгаарлалт
+
+Одоогийн fixture нь static JSON файл бөгөөд FastAPI backend эсвэл production API биш. HTTP fetch-ийн урсгалыг browser дээр дадлагажуулах зориулалттай. Бодит backend холбох үед `./data/products.json` URL-ийг API base URL-аар солино; response schema нь `docs/api-contract.md`-тэй нийцэх ёстой.
+
+## Browser-ийн гар ажиллагааны шалгалт
+
+- [ ] `python -m http.server 8000` ажиллуулж `http://localhost:8000/frontend/` нээх.
+- [ ] Loading төлөв богино хугацаанд харагдаж, дараа нь 5 бараа гарна.
+- [ ] `frontend/data/products.json` файлыг түр нэр өөрчилж refresh хийхэд HTTP 404 төлөв гарна.
+- [ ] Файлыг буцааж сэргээж, offline горимд refresh хийхэд network error гарна.
+- [ ] JSON файлын синтаксыг түр эвдэж refresh хийхэд JSON parse error гарна.
+- [ ] Хоосон array fixture туршихад error биш empty төлөв гарна.
+- [ ] Retry товч алдааны дараа харагдаж, дахин ачаална.
+
+Browser-ийн эдгээр шалгалтыг бодитоор гүйцэтгээгүй бол PASS гэж тэмдэглэхгүй.
