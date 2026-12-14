@@ -78,6 +78,10 @@ td {
   color: #176b37;
 }
 
+.loading {
+  color: #334e68;
+}
+
 @media (max-width: 600px) {
   body {
     margin-top: 1rem;
