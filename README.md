@@ -2,7 +2,7 @@
 
 ## Төслийн тухай
 
-Энэ нь агуулахын бараа материалын бүртгэл, орлого, зарлага болон үлдэгдлийг хянах зориулалттай сургалтын төсөл юм. L09–L13 хүрээнд өгөгдлийн загвар, баримтын бизнес дүрэм, API гэрээ, JavaScript функц болон HTML demo-г боловсруулж байна.
+Энэ нь агуулахын бараа материалын бүртгэл, орлого, зарлага болон үлдэгдлийг хянах зориулалттай сургалтын төсөл юм. L09–L16 хүрээнд өгөгдлийн загвар, баримтын бизнес дүрэм, API гэрээ, JavaScript, DOM, HTTP fetch болон G2 review материал боловсруулна.
 
 ## Миний зорилго
 
@@ -27,14 +27,15 @@
 - Барааны хөдөлгөөний түүхийг төлөвлөх.
 - SKU эсвэл нэрээр бараа хайх.
 - Form validation, empty state болон keyboard focus-той frontend demo.
+- HTTP fetch ашиглан JSON fixture ачаалж, loading/success/empty/error төлөв харуулах.
 
 ## Ашиглах технологи
 
 | Технологи | Зориулалт |
 |---|---|
-| JavaScript | Frontend interaction, хайлт, эрэмбэ, үлдэгдлийн тооцоо, validation |
-| Node.js | JavaScript unit test ажиллуулах runtime (node --test) |
-| Python | Төлөвлөсөн backend програмчлал |
+| JavaScript | Frontend interaction, хайлт, эрэмбэ, үлдэгдлийн тооцоо, validation, Fetch API |
+| Node.js 22 | JavaScript unit test ажиллуулах runtime (node --test) |
+| Python | Local static HTTP server, төлөвлөсөн backend |
 | FastAPI | Төлөвлөсөн HTTP API давхарга; одоогоор design contract |
 | SQLAlchemy | Төлөвлөсөн ORM / repository implementation |
 | MySQL | Өгөгдлийн сангийн зорилтот систем; одоогоор ERD түвшний загвар |
@@ -48,16 +49,25 @@
 - .github/workflows/node-tests.yml — Pull Request болон main руу push хийхэд Node тест ажиллуулах CI.
 - docs/requirements.md — 8 User Story, 24 Acceptance Criteria.
 - docs/evidence-index.md — лабораторийн баримт болон GitHub нотолгооны индекс.
+- docs/environment.md — хөгжүүлэлтийн орчин.
 - docs/erd.md — өгөгдлийн сангийн ERD, PK/FK/UNIQUE/CHECK дүрэм.
 - docs/state-rules.md — DRAFT/POSTED/REVERSED/CANCELLED төлөвийн бизнес дүрэм.
 - docs/api-contract.md — API endpoint, schema, status/error гэрээ.
 - docs/architecture.md — UI, Router, Service, Repository, Database давхарга.
+- docs/traceability.md — Acceptance Criteria болон тестийн уялдаа.
+- docs/backlog.md, docs/risks.md — ажлын төлөвлөгөө ба эрсдэлийн бүртгэл.
+- docs/ai.log.md, docs/debug-log.md — AI ашиглалт ба алдаа оношилсон тэмдэглэл.
 - docs/js-cases.md — JavaScript функц ба тестийн кейс.
 - docs/usability.md — L13 accessibility checklist болон browser шалгалтын бүртгэл.
+- docs/http-observations.md — L14 Fetch/HTTP туршилтын тэмдэглэл.
+- docs/design-review.md — L15 Data/API/UI walkthrough.
+- docs/reviews/G1.md, docs/reviews/G2.md — G1/G2 review материал.
 - frontend/index.html, frontend/styles.css — интерфейс.
 - frontend/src/app.js — browser UI logic.
 - frontend/src/inventory.js — хайлт, эрэмбэ, үлдэгдэл, validation pure functions.
-- frontend/test/inventory.test.js — Node built-in test runner-ийн тестүүд.
+- frontend/src/http.js — Fetch API болон HTTP error handling.
+- frontend/data/products.json — L14 static JSON fixture.
+- frontend/test/ — Node built-in test runner-ийн тестүүд.
 
 ## Лабораторийн ажлууд
 
@@ -76,21 +86,37 @@
 | L11 | API гэрээ ба layered architecture |
 | L12 | JavaScript pure functions ба unit test |
 | L13 | DOM, form validation, хайлт ба accessibility |
+| L14 | Асинхрон UI ба HTTP туршилт |
+| L15 | Зохиомжийн walkthrough ба нөхөн ажил |
+| L16 | G2 review ба зохиомжийн дүгнэлт |
 
 ## Ажиллуулах
 
-Node.js 22 эсвэл түүнээс дээш хувилбар суулгасан орчинд repository root-оос npm test командыг ажиллуулна.
+Node.js 22 эсвэл түүнээс дээш хувилбар суулгасан орчинд repository root-оос:
 
-Frontend demo-г local web server ашиглан нээнэ. Жишээ нь: python -m http.server 8000; дараа нь http://localhost:8000/frontend/ хаягийг browser дээр нээнэ.
+```bash
+npm test
+```
+
+Frontend demo-г local HTTP server ашиглан нээнэ:
+
+```bash
+python -m http.server 8000
+```
+
+Дараа нь `http://localhost:8000/frontend/` хаягийг browser дээр нээнэ.
 
 ## Хэрэгжилтийн хязгаарлалт
 
-L13 frontend нь одоогоор in-memory sample data ашигладаг demo юм. FastAPI/MySQL backend болон бодит API endpoint-тэй холбогдоогүй. API болон database-ийн баримт бичиг нь design contract бөгөөд backend runtime хэрэгжилт гэж үзэхгүй.
+L14-ийн `frontend/data/products.json` нь Fetch API дадлагын static fixture. FastAPI/MySQL backend болон бодит API endpoint-тэй холбогдоогүй. API болон database-ийн баримт бичиг нь design contract бөгөөд backend runtime хэрэгжилт гэж үзэхгүй. Screen reader болон багшийн G2 хамгаалалтыг бодитоор шалгаагүй бол PASS гэж тэмдэглэхгүй.
 
 ## Аюулгүй байдал
 
-Нууц үг, API token, .env файл болон database dump-ийг GitHub-д оруулахгүй. Browser-д хэрэглэгчийн оруулсан текстийг textContent ашиглан харуулна.
+Нууц үг, API token, `.env` файл болон database dump-ийг GitHub-д оруулахгүй. Browser-д хэрэглэгчийн оруулсан текстийг `textContent` ашиглан харуулна.
 
 ## Төслийн одоогийн үе шат
 
-L08-ийн PR #6 нь feature/lab08-g1-review салбарт тусдаа нээлттэй хэвээр. PR #8-ийн суурь салбарыг L08-ийн салбар болгож, L09–L13-ыг түүнээс хамааралтай дараагийн шат болгон байрлуулна. Peer review-ийн COMMENTED шийдвэр байгаа боловч багшийн үнэлгээ болон хувь хүний хамгаалалт хийгдээгүй тул G1 PASS эсвэл merge болсон гэж тэмдэглэхгүй.
+- L08 PR #6: G1 peer review COMMENTED; APPROVED биш. Багшийн үнэлгээ болон хувь хүний хамгаалалт тусдаа pending.
+- L09–L13 PR #8: L08 branch-аас хамааралтай өөрчлөлтүүд.
+- L14–L16 PR #9: L13 branch дээр суурилсан дараагийн өөрчлөлтүүд.
+- Unit test болон browser keyboard шалгалтын үр дүнг evidence index-д тэмдэглэнэ. PR merge, багшийн review, хамгаалалтын PASS нь тусдаа шийдвэр хэвээр.

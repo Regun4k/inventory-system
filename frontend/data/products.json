@@ -1,0 +1,7 @@
+[
+  { "sku": "P01", "name": "Дэвтэр", "unit": "ширхэг", "quantity": 10 },
+  { "sku": "P02", "name": "Бал", "unit": "ширхэг", "quantity": 4 },
+  { "sku": "P03", "name": "Цаас", "unit": "боодол", "quantity": 18 },
+  { "sku": "P04", "name": "Хавтас", "unit": "ширхэг", "quantity": 2 },
+  { "sku": "P05", "name": "Харандаа", "unit": "ширхэг", "quantity": 0 }
+]
