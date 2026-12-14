@@ -1,20 +1,15 @@
 import { searchProducts, sortProducts, validateProduct } from "./inventory.js";
+import { fetchJson, HttpResponseError, InvalidJsonError, NetworkError } from "./http.js";
 
-const initialProducts = [
-  { id: 1, sku: "P01", name: "Дэвтэр", unit: "ширхэг", quantity: 10 },
-  { id: 2, sku: "P02", name: "Бал", unit: "ширхэг", quantity: 4 },
-  { id: 3, sku: "P03", name: "Цаас", unit: "боодол", quantity: 18 },
-  { id: 4, sku: "P04", name: "Хавтас", unit: "ширхэг", quantity: 2 },
-  { id: 5, sku: "P05", name: "Харандаа", unit: "ширхэг", quantity: 0 }
-];
-
-let products = [...initialProducts];
+let products = [];
 const tableBody = document.querySelector("#products-body");
 const form = document.querySelector("#product-form");
 const searchInput = document.querySelector("#search");
 const message = document.querySelector("#message");
 const count = document.querySelector("#product-count");
 const emptyState = document.querySelector("#empty-state");
+const loadState = document.querySelector("#load-state");
+const retryButton = document.querySelector("#retry-load");
 const fieldNames = ["sku", "name", "unit"];
 
 function showMessage(text, type) {
@@ -42,7 +37,56 @@ function render() {
   emptyState.hidden = visible.length !== 0;
 }
 
+function setLoadState(text, type = "loading") {
+  loadState.textContent = text;
+  loadState.className = type;
+  loadState.setAttribute("role", type === "error" ? "alert" : "status");
+  loadState.setAttribute("aria-live", type === "error" ? "assertive" : "polite");
+  retryButton.hidden = type !== "error";
+}
+
+async function loadProducts() {
+  setLoadState("Барааны мэдээлэл ачаалж байна…");
+  retryButton.hidden = true;
+  try {
+    const data = await fetchJson("./data/products.json");
+    if (!Array.isArray(data)) {
+      throw new InvalidJsonError("API response нь барааны жагсаалт байх ёстой.");
+    }
+    const valid = data.every((item) =>
+      item && typeof item.sku === "string" &&
+      typeof item.name === "string" &&
+      typeof item.unit === "string" &&
+      Number.isSafeInteger(item.quantity) && item.quantity >= 0
+    );
+    if (!valid) {
+      throw new InvalidJsonError("Барааны JSON өгөгдлийн бүтэц буруу байна.");
+    }
+    products = data.map((item, index) => ({ id: index + 1, ...item }));
+    render();
+    setLoadState(
+      products.length === 0
+        ? "Серверээс өгөгдөл амжилттай ирсэн боловч жагсаалт хоосон байна."
+        : "Өгөгдөл амжилттай ачаалагдлаа.",
+      "success"
+    );
+  } catch (error) {
+    products = [];
+    render();
+    if (error instanceof HttpResponseError) {
+      setLoadState(`HTTP алдаа: ${error.status}. Сервер хүсэлтийг амжилттай биелүүлсэнгүй.`, "error");
+    } else if (error instanceof InvalidJsonError) {
+      setLoadState("JSON алдаа: серверээс ирсэн өгөгдлийг унших боломжгүй байна.", "error");
+    } else if (error instanceof NetworkError) {
+      setLoadState("Сүлжээний алдаа: серверт холбогдож чадсангүй. Холболтоо шалгаад дахин оролдоно уу.", "error");
+    } else {
+      setLoadState("Өгөгдөл боловсруулахад алдаа гарлаа.", "error");
+    }
+  }
+}
+
 searchInput.addEventListener("input", render);
+retryButton.addEventListener("click", loadProducts);
 
 for (const fieldName of fieldNames) {
   form.elements.namedItem(fieldName).addEventListener("input", (event) => {
@@ -96,3 +140,4 @@ form.addEventListener("submit", (event) => {
 });
 
 render();
+loadProducts();
