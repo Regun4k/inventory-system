@@ -34,6 +34,9 @@ function render() {
   });
 
   count.textContent = String(visible.length) + " бараа";
+  emptyState.textContent = products.length === 0
+    ? "Одоогоор бараа бүртгэгдээгүй байна."
+    : "Хайлтад тохирох бараа олдсонгүй.";
   emptyState.hidden = visible.length !== 0;
 }
 
