@@ -1,0 +1,29 @@
+{
+  "browser": "Chromium 158.0.8127.0",
+  "database": "SQLite",
+  "passed": [
+    "Live API initial render (five seeded products)",
+    "Tab/Shift+Tab, visible focus, keyboard validation and alert",
+    "Chromium accessibility tree: labelled inputs and validation alert",
+    "Case-insensitive duplicate SKU blocked in the UI",
+    "Real POST from browser, success notice and updated table",
+    "Live database persistence after reload; real API 409 and 422",
+    "Real API warehouse B filter: P01=2; new SKU=0",
+    "Search empty state and recovery",
+    "HTML-like input remains text, not an injected DOM element",
+    "Original L14 static fixture mode stays runnable",
+    "L14 loading then successful empty response",
+    "L14 HTTP 404 and retry recovery",
+    "L14 network failure and retry recovery",
+    "L14 invalid JSON and retry recovery",
+    "L14 invalid JSON shape and retry recovery",
+    "Mobile-sized Chromium viewport renders live UI",
+    "No uncaught browser JavaScript errors"
+  ],
+  "uncaught_js_errors": [],
+  "expected_fault_console_errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: net::ERR_FAILED"
+  ],
+  "screen_reader": "NOT TESTED (accessibility tree checked only)"
+}

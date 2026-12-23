@@ -3,14 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Inventory System — Lab 13</title>
+  <title>Inventory System — Lab 16 / G2</title>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./src/app.js"></script>
 </head>
 <body>
   <main>
     <h1>Агуулахын бараа</h1>
-    <p id="product-count" aria-live="polite">5 бараа</p>
+    <p id="load-state" role="status" aria-live="polite">Барааны мэдээлэл ачаалж байна…</p>
+    <button id="retry-load" type="button" hidden>Дахин ачаалах</button>
+    <p id="data-source"></p>
+    <p id="product-count" aria-live="polite">0 бараа</p>
 
     <section aria-labelledby="search-heading">
       <h2 id="search-heading">Бараа хайх</h2>
@@ -36,9 +39,13 @@
     </section>
 
     <section aria-labelledby="list-heading">
+      <div id="warehouse-filter" hidden>
+        <label for="warehouse">Агуулах</label>
+        <select id="warehouse"><option value="">Бүх агуулах</option></select>
+      </div>
       <h2 id="list-heading">Барааны жагсаалт</h2>
       <table>
-        <caption>Бүртгэлтэй бараа ба эхний үлдэгдэл</caption>
+        <caption>Бүртгэлтэй бараа ба үлдэгдэл</caption>
         <thead>
           <tr>
             <th scope="col">SKU</th>

@@ -1,32 +1,34 @@
 # L13 — DOM, form ба хүртээмжтэй UI
 
-Frontend нь барааны хүснэгт, бараа нэмэх form, хайлт, амжилт/алдааны мэдэгдэл болон хайлтын empty state-тэй. Хэрэглэгчийн оруулсан утгыг хүснэгтэд textContent ашиглан дүрсэлнэ.
+Frontend нь барааны хүснэгт, бараа нэмэх form, хайлт, агуулахын шүүлт, амжилт/алдааны мэдэгдэлтэй. Хэрэглэгчийн оруулсан утгыг `textContent` ашиглан дүрсэлнэ. G2 засвар нь FastAPI-д бодитоор хадгална.
 
-## Хэрэгжүүлсэн accessibility хамгаалалт
+## Browser / keyboard шалгалт (2026-12-23)
 
-- Form control бүр харагдах label-тэй.
-- Native keyboard tab order ашиглана; custom tabindex дараалал үүсгээгүй.
-- :focus-visible indicator-той.
-- Validation error нь role="alert", aria-live="assertive" ашиглаж, алдаатай талбарыг aria-invalid="true" болгоод focus шилжүүлнэ.
-- Амжилтын мэдэгдэл role="status", хайлтын count ба empty state aria-live="polite" ашиглана.
-- Хоосон хайлтын үр дүн болон бараа байхгүй анхны жагсаалтыг алдаатай төлөвтэй хутгахгүй.
-- DOM-д хэрэглэгчийн text-ийг HTML болгон parse хийхгүй.
+**PASS — бодит Chromium 158.0.8127.0 + Playwright, FastAPI/SQLite.** [Автомат шалгах код](../tests/browser_e2e.py), [бодит report](screenshots/browser-report.json).
 
-## Browser шалгалтын checklist
+- [x] Frontend-ийг FastAPI HTTP server-ээр нээж бодит API-аас 5 бараа авсан.
+- [x] Tab/Shift+Tab-аар search → SKU → name → unit → submit дарааллаар шилжсэн.
+- [x] Keyboard focus indicator-ийн outline шалгасан.
+- [x] Хоосон form submit хийхэд role=alert, aria-invalid=true болон SKU focus шалгасан.
+- [x] Давхардсан SKU-г том/жижиг үсэг үл харгалзан хориглосон.
+- [x] Keyboard-оор зөв бараа нэмэхэд role=status, success мэдэгдэл болон хүснэгт шинэчлэгдсэн; refresh хийсний дараа бараа хадгалагдсан хэвээр.
+- [x] Олдохгүй хайлтад empty state, хайлтыг арилгахад хүснэгт сэргэснийг шалгасан.
+- [x] HTML шиг user input-ийг text хэлбэрээр дүрсэлж, DOM element үүсгээгүй.
+- [x] Uncaught JS page error гараагүй; зориуд үүсгэсэн HTTP/network алдааны console мөрүүд report-д тусдаа тэмдэглэгдсэн.
+- [x] 390×844 viewport-д live UI харагдсан.
+- [x] Chromium accessibility tree дээр нэртэй form control болон validation alert байсныг баталсан.
+- [x] Дэлгэцийн бодит зураг хадгалсан.
 
-- [ ] Tab/Shift+Tab-аар хайлт, SKU, нэр, нэгж, нэмэх товч руу дарааллаар шилжинэ.
-- [ ] Keyboard-аар form submit хийж болно; focus indicator харагдана.
-- [ ] Хоосон form submit хийхэд алдааны мэдэгдэл гарч, эхний дутуу талбарт focus очно.
-- [ ] Давхардсан SKU-г том/жижиг үсгийн ялгаагүй хориглож, SKU талбарт focus буцаана.
-- [ ] Зөв бараа нэмэхэд success мэдэгдэл гарч хүснэгт шинэчлэгдэнэ.
-- [ ] Олдохгүй хайлтад empty state гарч; хайлтыг арилгахад хүснэгт буцаж харагдана.
-- [ ] Барааны нэрэнд HTML шиг текст оруулахад DOM element үүсэхгүй, текст хэвээр харагдана.
-- [ ] Screen reader ашиглан label, alert, status мессежийг шалгана.
+| Нотолгоо | Бодитоор харуулах зүйл |
+|---|---|
+| [01 Initial](screenshots/01-initial.png) | Live API-аас ачаалсан эхний 5 бараа |
+| [02 Validation](screenshots/02-validation.png) | Хоосон form, анхааруулга, focus |
+| [03 Success](screenshots/03-success.png) | Бодит POST, 6 бараа, success |
+| [04 Warehouse B](screenshots/04-warehouse-b.png) | B агуулах P01=2, шинэ бараа=0 |
+| [05 HTTP error](screenshots/05-http-error.png) | L14 зохиомол 404 response, retry товч |
 
-## Шалгалтын үр дүнгийн бүртгэл
+## Хязгаарлалт
 
-- Node.js unit tests: 11 PASS, 0 FAIL (локал Node.js 22).
-- Browser-ийн keyboard болон визуал шалгалт: PENDING — browser session-ийг найдвартай ажиллуулж баталгаажуулж чадаагүй.
-- Screen reader шалгалт: PENDING — бодит туслах технологиор шалгаагүй.
-
-Дээрх checklist-ийн бүх нүдийг бодитоор шалгаж байж browser accessibility-г бүрэн баталгаажсан гэж тэмдэглэнэ.
+- NVDA/VoiceOver зэрэг **бодит screen reader** дээр дуугаар зарлах үйлдэл тусдаа PENDING; Chromium accessibility tree нь screen reader-ийн оронд PASS биш.
+- Бусад browser (Firefox/Safari) дээр тусдаа тест хийгээгүй.
+- [MySQL/CI болон ажиллуулах дэлгэрэнгүй](backend-evidence.md).

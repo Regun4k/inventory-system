@@ -4,12 +4,15 @@ Base path: /api/v1. JSON request/response. Бүх error response нь error.code
 
 | Method / path | Зорилго | Амжилт | Гол алдаа |
 |---|---|---|---|
-| GET /products | Барааны жагсаалт; q query optional | 200 + array | 422 invalid query |
+| GET /products | Барааны жагсаалт; q, warehouse_id optional | 200 + array | 422 invalid query |
 | POST /products | Бараа үүсгэх | 201 + product | 409 SKU_EXISTS, 422 validation |
 | GET /warehouses | Агуулахын жагсаалт | 200 + array | 422 invalid query |
 | GET /balances | Агуулахын үлдэгдэл; warehouse_id optional | 200 + array | 404 warehouse, 422 query |
 | POST /documents | DRAFT баримт үүсгэх | 201 + document | 409 duplicate number, 422 validation |
 | POST /documents/{id}/post | DRAFT баримт батлах | 200 + POSTED document | 404 document, 409 state/stock conflict, 422 validation |
+| GET /documents/{id} | Баримтын төлөв, мөрүүд | 200 | 404 |
+| POST /documents/{id}/cancel | DRAFT баримтыг цуцлах | 200 | 404, 409 |
+| GET /movements | Батлагдсан хөдөлгөөний түүх, warehouse_id/product_id optional | 200 + array | 404, 422 |
 | POST /documents/{id}/reverse | POSTED баримтыг нэг удаа reversal хийх | 201 + reversal document; эх баримт REVERSED | 404 document, 409 not-posted/already-reversed, 422 validation |
 
 ## Schema жишээ
@@ -40,3 +43,7 @@ POST /documents/{id}/post нь POSTED эсвэл REVERSED баримтыг да�
 - 422: request schema эсвэл field validation алдаа.
 
 HTTP 200 дээр business error-ийг нуухгүй. Frontend status болон error.code-ийг тусад нь уншина.
+
+## Бодит хэрэгжилт (G2 засвар)
+
+FastAPI router нь `backend/main.py`, SQLAlchemy model `backend/models.py`, transaction/business logic `backend/service.py` файлд байна. GET /products нь id, sku, name, unit, quantity (бүх агуулахын нийлбэр эсвэл сонгосон агуулахын тоо) буцаана. Бүртгэлгүй balance-г 0 гэж тооцно. POST /products 201-ийн дараа UI дахин GET хийж хадгалагдсан барааг харуулна. `REV-` prefix-ийг системийн буцаалтын дугаарт нөөцөлсөн. Swagger: /docs.
