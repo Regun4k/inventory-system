@@ -1,8 +1,9 @@
 export class HttpResponseError extends Error {
-  constructor(status, statusText = "") {
+  constructor(status, statusText = "", details = null) {
     super(`HTTP ${status} ${statusText}`.trim());
     this.name = "HttpResponseError";
     this.status = status;
+    this.details = details;
   }
 }
 
@@ -24,7 +25,7 @@ export class InvalidJsonError extends Error {
  * Fetch JSON while keeping HTTP status, network failure and JSON parse failure
  * as three separate error categories. fetch does not reject for HTTP 404.
  */
-export async function fetchJson(url, fetchImpl = globalThis.fetch) {
+export async function fetchJson(url, fetchImpl = globalThis.fetch, options = {}) {
   if (typeof fetchImpl !== "function") {
     throw new TypeError("fetch implementation is required.");
   }
@@ -32,7 +33,8 @@ export async function fetchJson(url, fetchImpl = globalThis.fetch) {
   let response;
   try {
     response = await fetchImpl(url, {
-      headers: { Accept: "application/json" }
+      ...options,
+      headers: { Accept: "application/json", ...options.headers }
     });
   } catch (error) {
     throw new NetworkError(error);
@@ -42,7 +44,9 @@ export async function fetchJson(url, fetchImpl = globalThis.fetch) {
     throw new TypeError("Fetch response is invalid.");
   }
   if (!response.ok) {
-    throw new HttpResponseError(response.status, response.statusText);
+    let details = null;
+    try { details = await response.json(); } catch { /* HTTP status is still valid. */ }
+    throw new HttpResponseError(response.status, response.statusText, details);
   }
 
   try {

@@ -26,3 +26,7 @@
 ## Review-ийн төлөв
 
 L08 PR #6 дээр 2026-11-30-нд ирсэн peer review нь COMMENTED байсан. Энэ нь L15-ийн одоогийн өөрчлөлтийг peer шалгасан гэсэн үг биш. L15-ийн шинэ peer review ирээгүй тул NOT REVIEWED хэвээр.
+
+## G2 бодит хэрэгжилтийн нотолгоо (2026-12-23)
+
+Browser → FastAPI → SQLAlchemy → SQLite дээр бараа нэмэх, refresh дараа хадгалагдсан эсэх, агуулах шүүлт болон 409/422 шалгасан. Баримтын stock transaction, хоёр агуулахын 10/2 кейс, давтан post/reversal, бүх мөрийн rollback нь API integration tests-д бодитоор шалгагдсан. Баримтын UI нь дараагийн шат бөгөөд Swagger-ээр API-г үзүүлнэ. Дэлгэрэнгүй: [backend evidence](backend-evidence.md), [browser report](screenshots/browser-report.json).

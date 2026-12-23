@@ -20,10 +20,10 @@ GitHub repository: https://github.com/Regun4k/inventory-system
 | L10 | state-rules.md | DRAFT/POSTED/REVERSED/CANCELLED дүрэм |
 | L11 | api-contract.md, architecture.md | API гэрээ ба давхаргын зааг |
 | L12 | js-cases.md, frontend/test/inventory.test.js | Pure functions ба 11 Node tests |
-| L13 | usability.md, frontend/index.html | Form, хайлт, accessibility кодын хамгаалалт; browser шалгалт PENDING |
+| L13 | usability.md, frontend/index.html | Form, хайлт, Chromium browser/keyboard PASS; screen reader PENDING |
 | L14 | http-observations.md, frontend/src/http.js, frontend/test/http.test.js | Fetch, loading/error/empty төлөв; 5 HTTP unit tests |
 | L15 | design-review.md | Data/API/UI walkthrough, зөрчлийн шалгалт |
-| L16 | reviews/G2.md | G2 хамгаалалтын асуулт ба review matrix |
+| L16 | reviews/G2.md | G2 хамгаалалтын асуулт, review matrix, backend-evidence.md |
 
 ## 3. GitHub нотолгоо
 
@@ -39,17 +39,14 @@ GitHub repository: https://github.com/Regun4k/inventory-system
 | L14–L16 branch | https://github.com/Regun4k/inventory-system/tree/feature/lab16-async-ui-g2 |
 | GitHub Actions | https://github.com/Regun4k/inventory-system/actions |
 
-## 4. Бодит review ба шалгалтын төлөв
+## 4. Бодит review ба шалгалтын төлөв (2026-12-23)
 
-- tuvsh1 хэрэглэгч PR #6 дээр 2026-11-30-нд COMMENTED feedback үлдээсэн. Энэ нь бодит peer feedback боловч APPROVED биш. Санал болгосон давтан reversal кейс docs/traceability.md-ийн PR-01 жишээ болон backlog-д туссан.
-- PR #8 дээр review submission бүртгэл олдоогүй; PR #8 тусдаа нээлттэй байна.
-- Багшийн оноо, хувь хүний хамгаалалт, G1/G2 эцсийн шийдвэр одоогоор NOT REVIEWED.
-- L12 unit tests: 11 PASS, 0 FAIL (GitHub Actions).
-- L14 HTTP unit tests: 5 PASS, 0 FAIL (GitHub Actions).
-- L14–L16 нийлбэр unit tests: 16 PASS, 0 FAIL; GitHub Actions run #11: https://github.com/Regun4k/inventory-system/actions/runs/49222815130.
-- L13 browser/keyboard шалгалт: PENDING — Chromium/Playwright run log баталгаажаагүй.
-- L13 screenshot evidence: PENDING — docs/screenshots/ui-keyboard-evidence.webp файл repository-д байхгүй.
-- L13 screen reader шалгалт: PENDING — бодит туслах технологиор шалгаагүй.
-- L14 browser fetch fixture-ийн 404/network/invalid JSON/retry сценарийн гар шалгалт: PENDING.
-
-Файл байгаа нь багшийн үнэлгээ эсвэл browser/screen reader шалгалт бодитоор хийгдсэн гэсэн үг биш. Эцсийн шийдвэрийг reviewer/багшийн бодит review болон хамгаалалтын дараа шинэчилнэ.
+- tuvshe1 2026-11-30 PR #6 дээр COMMENTED peer feedback; багш Azaanaa 2026-12-14 PR #6 дээр APPROVED. Хувь хүний хамгаалалтын оноо тусдаа баталгаажаагүй.
+- PR #8 дээр review submission бүртгэл олдоогүй; PR #8 тусдаа нээлттэй.
+- G2 PR #9-ийн [багшийн санал](https://github.com/Regun4k/inventory-system/pull/9/files#r4909694212): unit test дангаараа browser/backend ажиллагааг батлахгүй; бодит нотолгоо шаардсан.
+- Node unit tests: **16 PASS, 0 FAIL** (локал).
+- FastAPI/SQLAlchemy дээр SQLite интеграцын тест: **11 PASS, 0 FAIL** (локал).
+- Chromium/Playwright бодит browser: **17 PASS**, JS page error 0; [report](screenshots/browser-report.json).
+- [01 Initial](screenshots/01-initial.png), [02 Validation](screenshots/02-validation.png), [03 Success](screenshots/03-success.png), [04 Warehouse B](screenshots/04-warehouse-b.png), [05 HTTP error](screenshots/05-http-error.png).
+- [Backend нотолгоо болон ажиллуулах заавар](backend-evidence.md). MySQL 8.4 integration CI нь шинэ workflow; GitHub Actions дээр бодит төлөвийг шалгана.
+- Бодит NVDA/VoiceOver шалгалт болон багшийн G2 хамгаалалт/эцсийн шийдвэр PENDING. Багшийн оноо зохиомлоор тэмдэглээгүй.

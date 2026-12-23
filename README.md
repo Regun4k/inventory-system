@@ -35,10 +35,10 @@
 |---|---|
 | JavaScript | Frontend interaction, хайлт, эрэмбэ, үлдэгдлийн тооцоо, validation, Fetch API |
 | Node.js 22 | JavaScript unit test ажиллуулах runtime (node --test) |
-| Python | Local static HTTP server, төлөвлөсөн backend |
-| FastAPI | Төлөвлөсөн HTTP API давхарга; одоогоор design contract |
-| SQLAlchemy | Төлөвлөсөн ORM / repository implementation |
-| MySQL | Өгөгдлийн сангийн зорилтот систем; одоогоор ERD түвшний загвар |
+| Python | FastAPI backend болон L14 static HTTP server |
+| FastAPI | Бодит HTTP API; бараа, агуулах, үлдэгдэл, баримт, хөдөлгөөн |
+| SQLAlchemy | ORM, өгөгдлийн сангийн query ба transaction |
+| MySQL | Өгөгдлийн сан (MySQL 8.4 CI/Compose, локал SQLite сонголт) |
 | Git | Хувилбарын удирдлага |
 | GitHub | Repository, branch, issue, pull request, review болон CI |
 
@@ -68,6 +68,9 @@
 - frontend/src/http.js — Fetch API болон HTTP error handling.
 - frontend/data/products.json — L14 static JSON fixture.
 - frontend/test/ — Node built-in test runner-ийн тестүүд.
+- backend/ — FastAPI router, SQLAlchemy model, service, demo seed.
+- tests/ — API/DB integration ба Chromium browser evidence.
+- docs/backend-evidence.md — G2 засвар, ажиллуулах болон хамгаалалтын заавар.
 
 ## Лабораторийн ажлууд
 
@@ -92,23 +95,31 @@
 
 ## Ажиллуулах
 
-Node.js 22 эсвэл түүнээс дээш хувилбар суулгасан орчинд repository root-оос:
+Repository root-оос Python 3.12 ба Node.js 22+ орчинд:
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m backend.seed
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+Browser: http://127.0.0.1:8000/frontend/
+Swagger/API: http://127.0.0.1:8000/docs
+
+SQLite нь локал дадлагын default; MySQL 8.4 нь `compose.yaml`, `DATABASE_URL` болон CI service-ээр дэмжигдэнэ. [MySQL болон G2 нотолгооны заавар](docs/backend-evidence.md).
 
 ```bash
 npm test
+python -m pytest -q tests/test_api.py
+python -m playwright install chromium
+python tests/browser_e2e.py --output browser-evidence
 ```
 
-Frontend demo-г local HTTP server ашиглан нээнэ:
-
-```bash
-python -m http.server 8000
-```
-
-Дараа нь `http://localhost:8000/frontend/` хаягийг browser дээр нээнэ.
+L14-ийн static HTTP дадлага: `python -m http.server 8000` дараа `http://localhost:8000/frontend/?source=fixture`.
 
 ## Хэрэгжилтийн хязгаарлалт
 
-L14-ийн `frontend/data/products.json` нь Fetch API дадлагын static fixture. FastAPI/MySQL backend болон бодит API endpoint-тэй холбогдоогүй. API болон database-ийн баримт бичиг нь design contract бөгөөд backend runtime хэрэгжилт гэж үзэхгүй. Screen reader болон багшийн G2 хамгаалалтыг бодитоор шалгаагүй бол PASS гэж тэмдэглэхгүй.
+G2 засварын дараа барааны жагсаалт, бүртгэл, агуулахын шүүлт бодит API/DB-тэй холбогдсон. Баримтын post, reversal, cancel, хөдөлгөөний түүх Swagger/API-аар шалгагдана. L14-ийн static JSON fixture нь тусдаа сургалтын горим. Нэвтрэлт, эрхийн удирдлага, бүрэн баримтын GUI нь дараагийн шат. Багшийн G2 хамгаалалт, бодит screen reader шалгалт үргэлж тусдаа.
 
 ## Аюулгүй байдал
 
@@ -116,7 +127,7 @@ L14-ийн `frontend/data/products.json` нь Fetch API дадлагын static 
 
 ## Төслийн одоогийн үе шат
 
-- L08 PR #6: G1 peer review COMMENTED; APPROVED биш. Багшийн үнэлгээ болон хувь хүний хамгаалалт тусдаа pending.
+- L08 PR #6: peer review COMMENTED; багш Azaanaa 2026-12-14-нд APPROVED. Хувь хүний хамгаалалтын оноо тусдаа баталгаажаагүй.
 - L09–L13 PR #8: L08 branch-аас хамааралтай өөрчлөлтүүд.
 - L14–L16 PR #9: L13 branch дээр суурилсан дараагийн өөрчлөлтүүд.
 - Unit test болон browser keyboard шалгалтын үр дүнг evidence index-д тэмдэглэнэ. PR merge, багшийн review, хамгаалалтын PASS нь тусдаа шийдвэр хэвээр.
